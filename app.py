@@ -2,7 +2,11 @@ import streamlit as st
 import pandas as pd
 import math, time
 from datetime import datetime
-from streamlit_geolocation import streamlit_geolocation
+try:
+    from streamlit_geolocation import streamlit_geolocation
+except:
+    def streamlit_geolocation():
+        return None
 
 KODE_ABSEN_HARI_INI = "KELAS5"
 st.set_page_config(page_title="SIKELAS", page_icon="🎓", layout="centered")
@@ -60,7 +64,6 @@ st.markdown(f"<div style='background:#1E90FF;padding:12px;border-radius:14px;col
 st.write("")
 
 if menu=="beranda":
-    # TULISAN KECIL AJA! BACKGROUND ITEM + BISA DI KLIK!
     c1,c2=st.columns(2)
     with c1:
         if st.button("📋",use_container_width=True,key="a1"): st.session_state.page="absensi"; st.rerun()
@@ -88,7 +91,11 @@ if menu=="beranda":
 elif menu=="absensi":
     if st.button("⬅️ Kembali",use_container_width=True): st.session_state.page="beranda"; st.rerun()
     st.markdown("<div style='font-size:22px;font-weight:bold;'>✅ Absen Di Sini</div>", unsafe_allow_html=True)
-    kode_input=st.text_input("Kode Absen",placeholder="Masukan Kode Absen"); loc=streamlit_geolocation()
+    kode_input=st.text_input("Kode Absen",placeholder="Masukan Kode Absen")
+    try:
+        loc=streamlit_geolocation()
+    except:
+        loc=None
     if udah_absen: st.success("Kamu udah absen hari ini ✅")
     else:
         if st.button("ABSEN DI SINI",use_container_width=True,type="primary"):
